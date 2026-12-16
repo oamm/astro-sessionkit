@@ -687,6 +687,10 @@ Before production:
 - ✅ Add CSRF protection for state-changing operations
 - ✅ Use HTTPS in production
 
+## Releases
+
+A version tag stages the built package on npm. A maintainer approves the staged version in npm's **Staged Packages** tab with two-factor authentication. Once the version is public, run the **Release** workflow again with the same tag to create the GitHub Release.
+
 ## License
 
 MIT License © Alex Mora
