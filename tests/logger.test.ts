@@ -58,6 +58,21 @@ describe("logger", () => {
       warn("test warning");
       expect(consoleWarnSpy).toHaveBeenCalledWith(`${timestampedPrefix} test warning`);
     });
+
+    it.each([false, true])("uses active debug=%s for config deprecation warnings", (activeDebug) => {
+      process.env.NODE_ENV = 'production';
+      setConfig({ debug: activeDebug });
+      const config = { debug: !activeDebug, access: { getRole: () => null, globalProtect: true } };
+      setConfig(config);
+
+      if (activeDebug) {
+        expect(consoleWarnSpy).toHaveBeenCalledWith(
+          `${timestampedPrefix} Deprecation: globalProtect should be at the top level of configuration, not inside "access".`,
+        );
+      } else {
+        expect(consoleWarnSpy).not.toHaveBeenCalled();
+      }
+    });
   });
 
   describe("error", () => {

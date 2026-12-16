@@ -1,6 +1,10 @@
 import typescript from "@rollup/plugin-typescript";
 import dts from "rollup-plugin-dts";
 
+function onLog(level, log, handler) {
+    handler(log.code === "CIRCULAR_DEPENDENCY" ? "error" : level, log);
+}
+
 export default [
     {
         input: {
@@ -82,4 +86,4 @@ export default [
         external: ["astro", "astro:middleware"],
         plugins: [dts()],
     },
-];
+].map(config => ({ ...config, onLog }));

@@ -1,8 +1,5 @@
 import { getConfig } from "./config";
-
-function formatMessage(message: string): string {
-  return `[SessionKit] [${new Date().toISOString()}] ${message}`;
-}
+import { formatMessage, logWarning } from "./logOutput";
 
 /**
  * Log message if debug mode is enabled
@@ -28,10 +25,7 @@ export function error(message: string, ...args: any[]): void {
  * Log warning message. Always logs unless in production, but can be forced via debug flag.
  */
 export function warn(message: string, ...args: any[]): void {
-  const { debug } = getConfig();
-  if (debug || process.env.NODE_ENV !== 'production') {
-    console.warn(formatMessage(message), ...args);
-  }
+  logWarning(getConfig().debug, message, ...args);
 }
 
 /**

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.35
+
+- Removes the circular dependency between configuration and logging while preserving deprecation warnings.
+- Makes Rollup fail the build when it detects a circular dependency.
+
 ## 0.1.34
 
 - Summarizes invalid session data in warning logs without dumping the stored session payload.

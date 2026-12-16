@@ -3,8 +3,8 @@
 // ============================================================================
 
 import type {SessionKitConfig, AccessHooks, ProtectionRule, Session, SessionContext} from "./types";
+import {logWarning} from "./logOutput";
 import {isValidPattern, isValidRedirectPath} from "./validation";
-import * as logger from "./logger";
 
 /**
  * Internal config with defaults applied
@@ -117,15 +117,15 @@ export function setConfig(userConfig: SessionKitConfig): void {
         const anyAccess = userConfig.access as any;
         if (anyAccess.globalProtect !== undefined && userConfig.globalProtect === undefined) {
             newConfig.globalProtect = anyAccess.globalProtect;
-            logger.warn('Deprecation: globalProtect should be at the top level of configuration, not inside "access".');
+            logWarning(getConfig().debug, 'Deprecation: globalProtect should be at the top level of configuration, not inside "access".');
         }
         if (anyAccess.exclude !== undefined && userConfig.exclude === undefined) {
             newConfig.exclude = anyAccess.exclude;
-            logger.warn('Deprecation: exclude should be at the top level of configuration, not inside "access".');
+            logWarning(getConfig().debug, 'Deprecation: exclude should be at the top level of configuration, not inside "access".');
         }
         if (anyAccess.debug !== undefined && userConfig.debug === undefined) {
             newConfig.debug = anyAccess.debug;
-            logger.warn('Deprecation: debug should be at the top level of configuration, not inside "access".');
+            logWarning(getConfig().debug, 'Deprecation: debug should be at the top level of configuration, not inside "access".');
         }
     }
 
