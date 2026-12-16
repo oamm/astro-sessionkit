@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.34
+
+- Summarizes invalid session data in warning logs without dumping the stored session payload.
+- Synchronizes the exported version with the package version.
+
 ## 0.1.33 - 2026-08-01
 
 - Adds ISO-8601 UTC timestamps to SessionKit debug, info, warning, and error log prefixes.

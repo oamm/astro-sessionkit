@@ -102,7 +102,7 @@ export const sessionMiddleware: MiddlewareHandler = async (context, next) => {
                 'Invalid session structure detected. Session will be ignored. ' +
                 'Ensure context.session.set("__session__", ...) has the correct structure. ' +
                 `Reason: ${validation.reason}. ` +
-                'Received: ' + JSON.stringify(rawSession)
+                'Received summary: ' + JSON.stringify(describeSessionForDebug(rawSession))
             );
             await context.session?.delete(SESSION_KEY);
             if (typeof (context.session as any)?.destroy === "function") {

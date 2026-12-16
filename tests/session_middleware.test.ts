@@ -125,6 +125,25 @@ describe("sessionMiddleware", () => {
     expect(ctx.session._store.has(SESSION_KEY)).toBe(false);
   });
 
+  it("logs a summary of invalid sessions without logging their payload", async () => {
+    const ctx = mockContext();
+    const invalidSession = { email: "test@example.com", accessToken: "test-token" };
+    ctx.session._store.set(SESSION_KEY, invalidSession);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    try {
+      await sessionMiddleware(ctx as any, mockNext() as any);
+
+      expect(warn).toHaveBeenCalledTimes(1);
+      const message = warn.mock.calls[0]?.[0];
+      expect(message).toContain('Received summary: {"type":"object"');
+      expect(message).not.toContain(invalidSession.email);
+      expect(message).not.toContain(invalidSession.accessToken);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
   it("destroys backing session when supported for invalid stored session", async () => {
     const ctx = mockContext();
     ctx.session._store.set(SESSION_KEY, { roles: "admin" });

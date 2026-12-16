@@ -28,4 +28,4 @@ export type {
 // Version export
 // ============================================================================
 
-export const version = "0.1.31";
+export const version = "0.1.34";
